@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Welcome to the Garbage Collection App</h1>
+  {% if user.is_authenticated %}
+    <p>You're logged in. Pickup requests are coming next.</p>
+  {% else %}
+    <p>Please log in or sign up to request a pickup.</p>
+  {% endif %}
+{% endblock %}
