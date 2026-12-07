@@ -1,5 +1,5 @@
+from django.conf import settings
 from django.db import models
-from django.contrib.auth.models import User
 
 
 class PickupRequest(models.Model):
@@ -17,10 +17,10 @@ class PickupRequest(models.Model):
     ]
 
     resident = models.ForeignKey(
-        User, on_delete=models.CASCADE, related_name='pickup_requests'
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='pickup_requests'
     )
     collector = models.ForeignKey(
-        User, on_delete=models.SET_NULL, null=True, blank=True,
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
         related_name='assigned_pickups'
     )
     address = models.CharField(max_length=255)
@@ -32,5 +32,3 @@ class PickupRequest(models.Model):
 
     def __str__(self):
         return f"{self.resident.username} - {self.waste_type} ({self.status})"
-
-#models

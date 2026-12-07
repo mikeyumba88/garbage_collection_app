@@ -3,8 +3,21 @@
 {% block content %}
   <h1>Welcome to the Garbage Collection App</h1>
   {% if user.is_authenticated %}
-    <p>You're logged in. Pickup requests are coming next.</p>
+    {% if is_collector %}
+      <p>You're logged in as a collector. View and complete your assigned pickups below.</p>
+      <a href="{% url 'collector_dashboard' %}" class="btn btn-success">My assignments</a>
+    {% else %}
+      <p>Schedule a garbage pickup or check the status of your existing requests.</p>
+      <div class="d-flex gap-2">
+        <a href="{% url 'request_pickup' %}" class="btn btn-success">Request pickup</a>
+        <a href="{% url 'my_requests' %}" class="btn btn-outline-success">My requests</a>
+      </div>
+    {% endif %}
   {% else %}
     <p>Please log in or sign up to request a pickup.</p>
+    <div class="d-flex gap-2">
+      <a href="{% url 'login' %}" class="btn btn-success">Log in</a>
+      <a href="{% url 'accounts:signup' %}" class="btn btn-outline-success">Sign up</a>
+    </div>
   {% endif %}
 {% endblock %}

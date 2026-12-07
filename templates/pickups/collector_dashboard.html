@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>My assigned pickups</h2>
+
+  {% if pickups %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Resident</th>
+            <th>Address</th>
+            <th>Waste type</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pickups %}
+            <tr>
+              <td>{{ p.preferred_date }}</td>
+              <td>{{ p.resident.username }}</td>
+              <td>{{ p.address }}</td>
+              <td>{{ p.get_waste_type_display }}</td>
+              <td>{{ p.notes }}</td>
+              <td>
+                <form method="post" action="{% url 'mark_completed' p.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-success btn-sm">Mark completed</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>You have no assigned pickups right now.</p>
+  {% endif %}
+{% endblock %}
